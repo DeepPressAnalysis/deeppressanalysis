@@ -38,9 +38,9 @@ else document.body.prepend(entry);
  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;start();}).observe(entry);
  document.addEventListener('visibilitychange',start);start();
 })();
-const keys=Object.keys(terms).sort((a,b)=>b.length-a.length);
+const keys=window.DPAMatch ? [] : Object.keys(terms).sort((a,b)=>b.length-a.length);
 const regex=new RegExp('(^|[^\\p{L}\\p{N}_])('+keys.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}_])','giu');
-function enhance(box){
+function legacyEnhance(box){
  let count=0;
  const seen=new Set(),nodes=[],walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);
  while(walker.nextNode())if(!walker.currentNode.parentElement.closest('a,button,select,textarea,script,style,svg,code,pre,sup,h1,h2,h3,h4,[contenteditable]'))nodes.push(walker.currentNode);
@@ -59,8 +59,37 @@ function enhance(box){
   if(count>=18)break;
  }
 }
+// Legacy dictionaries may still be cached during the first automatic refresh.
+const matcher=window.DPAMatch;
+function enhance(box){
+ if (!matcher) return legacyEnhance(box);
+ const context=new Set(matcher.words((box.closest('article')||box).textContent));
+ const used=new Set(), nodes=[];
+ const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const parent=walker.currentNode.parentElement;
+  if(!parent.closest('a,button,select,summary,textarea,script,style,svg,code,pre,sup,h1,h2,h3,h4,[contenteditable],.ref-list'))nodes.push(walker.currentNode);
+ }
+ for(const node of nodes){
+  const text=node.data;
+  if(!text.trim())continue;
+  const fragment=document.createDocumentFragment();
+  let last=0;
+  for (const [start,end,id] of matcher.find(text,context)){
+   if(used.has(id))continue;
+   const a=document.createElement('a');
+   a.className='dpa-topic';a.href=folder+'?term='+encodeURIComponent(id);
+   a.title=label+' · '+terms[id];a.textContent=text.slice(start,end);
+   fragment.append(text.slice(last,start),a);last=end;used.add(id);
+   if(used.size===18)break;
+  }
+  if(last){fragment.append(text.slice(last));node.replaceWith(fragment)}
+  if(used.size>=18)break;
+ }
+}
+
 function jump(){
- const dest=document.getElementById(location.hash.slice(1));if(!dest||!dest.matches('[id^="art-"],[id^="dpa-story-"]'))return;
+ let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const dest=document.getElementById(id);if(!dest||!dest.matches('[id^="art-"],[id^="dpa-story-"]'))return;
  const parent=dest.closest('article,.article-card,.article-item')||dest;
  const details=parent.querySelector('details');
  if(details)details.open=true;

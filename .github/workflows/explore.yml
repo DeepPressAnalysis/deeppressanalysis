@@ -8,26 +8,72 @@ on:
       - 'explore/**'
       - '.github/workflows/explore.yml'
   workflow_dispatch:
-permissions:
-  contents: write
+
+permissions: {}
 concurrency:
   group: dpa-explore-main
   cancel-in-progress: true
+
 jobs:
   index:
     if: github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.publish.outputs.changed }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Index published HTML
-        run: python3 -I explore/build.py
-      - name: Publish updated archive
+      - name: Build and validate all seven languages
+        run: |
+          python3 -I explore/build.py
+          python3 -I explore/verify.py
+          node --check explore/links.js
+          node --check explore/archive.js
+          node --check explore/match.js
+      - name: Commit generated files only
+        id: publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           shopt -s nullglob
           git add -- index.html {en,ru,ua,ar,es,de,hi}/*.html explore/*-index.js explore/*-terms.js
+          git add -A -- explore/data
           git diff --cached --quiet && exit 0
           git commit -m "Refresh DPA Explore"
           git push origin HEAD:main
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+  refresh-pages:
+    needs: index
+    if: (needs.index.outputs.changed == 'yes' || github.event_name == 'workflow_dispatch') && github.event.repository.default_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      pages: write
+    steps:
+      - name: Refresh only branch-based Pages from main root
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, os, urllib.error, urllib.request
+          endpoint = os.environ['GITHUB_API_URL'] + '/repos/' + os.environ['GITHUB_REPOSITORY'] + '/pages'
+          headers = {'Accept':'application/vnd.github+json', 'Authorization':'Bearer ' + os.environ['GH_TOKEN']}
+          def call(suffix='', verb='GET'):
+              req = urllib.request.Request(endpoint+suffix, method=verb, headers=headers)
+              with urllib.request.urlopen(req, timeout=20) as reply:
+                  return json.load(reply)
+          try:
+              config = call()
+          except urllib.error.HTTPError as exc:
+              if exc.code != 404:
+                  raise
+              print('::notice::No accessible GitHub Pages configuration. No build requested.')
+          else:
+              source = config.get('source') or {}
+              if config.get('build_type') == 'legacy' and source.get('branch') == 'main' and source.get('path') == '/':
+                  reply = call('/builds','POST')
+                  print('GitHub Pages build requested:',reply.get('status','accepted'))
+              else:
+                  print('Separate publishing configuration. No Pages build requested.')
