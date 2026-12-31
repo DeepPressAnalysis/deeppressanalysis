@@ -1,0 +1,33 @@
+name: DPA Explore
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*/*.html'
+      - 'explore/**'
+      - '.github/workflows/explore.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dpa-explore-main
+  cancel-in-progress: true
+jobs:
+  index:
+    if: github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Index published HTML
+        run: python3 -I explore/build.py
+      - name: Publish updated archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          shopt -s nullglob
+          git add -- index.html {en,ru,ua,ar,es,de,hi}/*.html explore/*-index.js explore/*-terms.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh DPA Explore"
+          git push origin HEAD:main
