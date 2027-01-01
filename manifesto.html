@@ -1,614 +1,133 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-US">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Deep Press Analysis Manifesto — Media Intelligence (Anti-Propaganda)</title>
-  <!-- SEO -->
-  <meta name="description" content="Deep Press Analysis Manifesto: media intelligence briefs that extract clear signals from global news—anti-propaganda, pro-understanding, focused on incentives, institutions, regulation, power, and risk." />
-  <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="https://deeppressanalysis.com/manifesto" />
-  <!-- Social -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Deep Press Analysis Manifesto — Media Intelligence" />
-  <meta property="og:description" content="Anti-propaganda media intelligence. Less noise. More clarity." />
-  <meta property="og:url" content="https://deeppressanalysis.com/manifesto" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <style>
-    :root {
-      --bg: #05040d;                      /* deep cosmic black-blue */
-      --glass: rgba(20, 20, 45, 0.68);    /* stronger glassmorphism */
-      --line: rgba(100, 255, 218, 0.18);  /* cyan-teal glow line */
-      --text: #f0f4ff;                    /* soft cold white */
-      --muted: #a3bffa;                   /* muted cyan-purple */
-      --muted2: #7c8cff;                  /* deeper muted */
-      --neon: #64ffda;                    /* electric cyan-teal (main Web3 neon) */
-      --antiRed: #ff3366;                 /* hot pink-red для anti-propaganda */
-      --glow: rgba(100, 255, 218, 0.35);  /* cyan glow */
-      --max: 1100px;
-      --radius: 18px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body { height: 100%; }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(1200px 800px at 50% 30%, rgba(100, 255, 218, 0.06), transparent 60%),
-        radial-gradient(1400px 1000px at 70% 80%, rgba(120, 100, 255, 0.05), transparent 65%),
-        var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    body:before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
-      opacity: .09;
-      mix-blend-mode: overlay;
-    }
-
-    /* WORLD CLOCK BAR — Web3 cyan */
-    .worldbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(10, 10, 30, 0.82);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(100, 255, 218, 0.22);
-    }
-
-    .worldbar__inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .worldbar__label {
-      font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: rgba(100, 255, 218, 0.92);
-      opacity: .65;
-      white-space: nowrap;
-    }
-
-    .worldbar__clocks {
-      font: 800 13px/1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      letter-spacing: .06em;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: var(--text);
-    }
-
-    .worldbar__city,
-    .worldbar__time {
-      color: var(--neon);
-      text-shadow: 0 0 12px rgba(100, 255, 218, 0.35);
-    }
-
-    .worldbar__dot {
-      color: rgba(100, 255, 218, 0.70);
-      opacity: .45;
-      padding: 0 10px;
-    }
-
-    /* layout */
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 34px 16px 80px;
-      min-height: calc(100vh - 42px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* center card — stronger glass + neon edges */
-    .card {
-      width: min(980px, 100%);
-      background:
-        radial-gradient(1000px 600px at 20% 10%, rgba(100, 255, 218, 0.08), transparent 60%),
-        radial-gradient(800px 500px at 80% 70%, rgba(120, 100, 255, 0.07), transparent 60%),
-        linear-gradient(180deg, rgba(100, 255, 218, 0.04), rgba(120, 100, 255, 0.02));
-      border: 1px solid rgba(100, 255, 218, 0.25);
-      border-radius: var(--radius);
-      padding: clamp(26px, 3.5vw, 44px);
-      box-shadow:
-        0 40px 140px rgba(0,0,0,.75),
-        0 0 0 1px rgba(100, 255, 218, 0.08) inset,
-        inset 0 2px 0 rgba(255,255,255,.04);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card:before {
-      content: "";
-      position: absolute;
-      left: 14px;
-      top: 24px;
-      bottom: 24px;
-      width: 2px;
-      background: linear-gradient(180deg, rgba(100, 255, 218, .28), transparent);
-      opacity: .35;
-    }
-
-    .card:after {
-      content: "";
-      position: absolute;
-      right: 20px;
-      top: 22px;
-      width: 34px;
-      height: 34px;
-      border: 1px solid rgba(100, 255, 218, .25);
-      border-radius: 12px;
-      opacity: .45;
-      box-shadow: 0 0 16px rgba(100, 255, 218, .18);
-    }
-
-    .kicker {
-      font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: rgba(100, 255, 218, .75);
-      margin: 0 0 16px;
-    }
-
-    .title {
-      margin: 0;
-      font-family: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Garamond, "Times New Roman", serif;
-      font-weight: 600;
-      font-size: clamp(42px, 6vw, 72px);
-      letter-spacing: .01em;
-      line-height: 1;
-      background: linear-gradient(90deg, #64ffda, #a5d8ff, #c3a6ff, #ff99e6);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      text-shadow: 0 0 30px rgba(100, 255, 218, 0.4);
-    }
-
-    .sub {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font: 500 14px/1.65 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      max-width: 82ch;
-    }
-
-    /* Anti-Propaganda — hot pink-red neon */
-    .antiLine {
-      margin-top: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font: 900 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--antiRed);
-      text-shadow: 0 0 14px rgba(255, 51, 102, 0.55);
-      user-select: none;
-    }
-
-    .antiStar {
-      color: var(--antiRed);
-      text-shadow: 0 0 16px rgba(255, 51, 102, 0.45);
-      transform: translateY(-.5px);
-      font-weight: 1000;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .antiLine { animation: antiGlow 3.2s ease-in-out infinite; }
-      @keyframes antiGlow {
-        0%,100% { opacity: .92; filter: drop-shadow(0 0 0 rgba(255,51,102,0)); }
-        50%     { opacity: 1; filter: drop-shadow(0 0 20px rgba(255,51,102,.28)); }
-      }
-    }
-
-    .grid {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 26px;
-    }
-
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .manifest {
-      border-top: 1px solid rgba(100, 255, 218, .18);
-      padding-top: 18px;
-    }
-
-    .manifest p {
-      margin: 0 0 12px;
-      color: rgba(240, 244, 255, .78);
-      font: 500 14px/1.7 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    }
-
-    .manifest p strong {
-      color: rgba(240, 244, 255, .96);
-      font-weight: 700;
-    }
-
-    .side {
-      border-left: 1px solid rgba(100, 255, 218, .18);
-      padding-left: 18px;
-    }
-
-    @media (max-width: 860px) {
-      .side { border-left: none; padding-left: 0; border-top: 1px solid rgba(100, 255, 218, .18); padding-top: 16px; }
-    }
-
-    .meta {
-      display: grid;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .metaItem {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border: 1px solid rgba(100, 255, 218, .18);
-      border-radius: 12px;
-      background: rgba(10, 10, 30, .38);
-    }
-
-    .metaKey {
-      font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: rgba(100, 255, 218, .65);
-      white-space: nowrap;
-    }
-
-    .metaVal {
-      font: 750 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      color: rgba(240, 244, 255, .88);
-      text-align: right;
-    }
-
-    .metaVal .green {
-      color: var(--neon);
-      text-shadow: 0 0 12px rgba(100, 255, 218, .28);
-    }
-
-    .ctaRow {
-      margin-top: 18px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(100, 255, 218, .22);
-      background: rgba(10, 10, 30, .45);
-      color: rgba(240, 244, 255, .92);
-      text-decoration: none;
-      font: 850 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(100, 255, 218, .45);
-      background: rgba(10, 10, 30, .55);
-      box-shadow: 0 0 20px rgba(100, 255, 218, .18);
-    }
-
-    .btn .arrow { opacity: .75; }
-
-    .btn-home {
-      width: 100%;
-      border-color: rgba(100, 255, 218, .45);
-      background: rgba(10, 10, 30, .50);
-      box-shadow:
-        0 0 0 1px rgba(100, 255, 218, .12) inset,
-        0 0 32px rgba(100, 255, 218, .22),
-        0 20px 80px rgba(0,0,0,.60);
-      color: rgba(240, 244, 255, .96);
-    }
-
-    .btn-home:hover {
-      border-color: rgba(100, 255, 218, .70);
-      box-shadow:
-        0 0 0 1px rgba(100, 255, 218, .20) inset,
-        0 0 48px rgba(100, 255, 218, .35),
-        0 20px 100px rgba(0,0,0,.70);
-    }
-
-    .btn-home .homeMark {
-      color: var(--neon);
-      text-shadow: 0 0 14px rgba(100, 255, 218, .25);
-    }
-
-    /* --- СЕКЦИЯ КРИПТОДОНАТОВ WEB3 --- */
-    .crypto-support {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px dashed rgba(100, 255, 218, 0.18);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .crypto-support__title {
-      font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      text-align: center;
-      animation: cryptoPulse 3s ease-in-out infinite;
-    }
-
-    @keyframes cryptoPulse {
-      0%, 100% { color: rgba(100, 255, 218, 0.4); text-shadow: 0 0 0 rgba(100, 255, 218, 0); }
-      50%      { color: rgba(100, 255, 218, 1); text-shadow: 0 0 12px rgba(100, 255, 218, 0.4); }
-    }
-
-    .crypto-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .crypto-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .crypto-item span {
-      font: 750 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      color: rgba(240, 244, 255, .78);
-      text-transform: uppercase;
-      width: 75px;
-      text-align: right;
-    }
-
-    .crypto-item code {
-      background: rgba(10, 10, 30, 0.45);
-      border: 1px solid rgba(100, 255, 218, 0.22);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      color: var(--neon);
-      word-break: break-all;
-      user-select: all;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-    }
-
-    .crypto-item code:hover {
-      border-color: rgba(100, 255, 218, 0.6);
-      background: rgba(10, 10, 30, 0.7);
-      box-shadow: 0 0 16px rgba(100, 255, 218, 0.15);
-      cursor: copy;
-    }
-
-    @media (max-width: 600px) {
-      .crypto-item { flex-direction: column; align-items: stretch; gap: 6px; }
-      .crypto-item span { width: auto; text-align: center; }
-      .crypto-item code { width: 100%; text-align: center; font-size: 10px; padding: 10px; }
-    }
-
-    /* Signature — metallic gradient + glow */
-    .signatureWrap {
-      margin-top: 32px;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .signature {
-      font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", "Apple Chancery", "Lucida Handwriting", "URW Chancery L", cursive;
-      font-size: clamp(28px, 3vw, 40px);
-      line-height: 1;
-      letter-spacing: .02em;
-      font-weight: 500;
-      background: linear-gradient(
-        110deg,
-        #64ffda 0%,
-        #a5d8ff 18%,
-        #c3a6ff 36%,
-        #ff99e6 54%,
-        #ff6bcb 72%,
-        #ff4d94 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 12px 30px rgba(0,0,0,.65));
-      opacity: .94;
-      position: relative;
-      background-size: 220% 100%;
-      animation: sigShimmer 5.5s ease-in-out infinite;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    .signature:after {
-      content: "";
-      position: absolute;
-      left: -6px; right: -6px;
-      top: 50%;
-      height: 16px;
-      transform: translateY(-50%);
-      background: radial-gradient(closest-side, rgba(100, 255, 218, .18), transparent 70%);
-      opacity: .45;
-      filter: blur(12px);
-      z-index: -1;
-    }
-
-    @keyframes sigShimmer {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .footerline {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(100, 255, 218, .18);
-      color: rgba(240, 244, 255, .58);
-      font: 500 12px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Manifesto | Deep Press Analysis</title>
+<meta name="description" content="Deep Press Analysis investigates who makes economic and political decisions and who pays for them through documentaries, written analysis, and historical research.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://deeppressanalysis.com/manifesto">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Press Analysis">
+<meta property="og:title" content="Who decides? Who pays? | Deep Press Analysis Manifesto">
+<meta property="og:description" content="Our documentaries and essays trace decisions from boardrooms and government offices to the people who live with the consequences.">
+<meta property="og:url" content="https://deeppressanalysis.com/manifesto">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#070915">
+<style>
+:root{color-scheme:dark;--mint:#64ffda;--line:#64ffda38;--ink:#f3f6ff;--quiet:#b7c6da;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 7%,#10404470,transparent 42%),radial-gradient(ellipse at 95% 38%,#34276366,transparent 48%),#070915;color:var(--ink);font:17px/1.68 system-ui,sans-serif}
+main,nav{width:min(90%,1420px);margin:auto}
+a,summary{color:var(--mint);text-underline-offset:5px}
+a:hover,summary:hover{color:white}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+header{border-bottom:1px solid var(--line);background:#050614aa}
+nav,#times,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{padding:17px 0}
+nav a,footer span{font:bold 22px Georgia,serif;color:white;text-decoration:none}
+#times{font:12px var(--mono);color:var(--quiet);flex-wrap:wrap}
+time{color:var(--mint)}
+.hero,article{display:grid;grid-template-columns:49fr 51fr;gap:5%;align-items:center;border-bottom:1px solid var(--line)}
+.hero{padding:clamp(52px,7vw,116px) 0}
+.label,summary,footer a{font:bold 13px/1.5 var(--mono);letter-spacing:.14em;color:var(--mint);text-transform:uppercase}
+.label{margin:0 0 22px}
+h1,h2,p{margin:0}
+h1,h2,.closing{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(56px,7.2vw,116px);letter-spacing:-.052em;line-height:1.02}
+em{color:var(--mint)}
+@supports(background-clip:text){h1 em{background:linear-gradient(105deg,var(--mint),#a2ceff 55%,#d6afff);background-clip:text;color:transparent}}
+.intro{font:clamp(23px,2.15vw,34px)/1.36 Georgia,serif;max-width:34ch}
+.intro+p{margin-top:20px}
+p{max-width:66ch;color:var(--quiet)}
+.intro,strong{color:var(--ink)}
+article{align-items:baseline;padding:clamp(32px,4vw,68px) 0}
+h2{font-size:clamp(31px,3vw,48px);line-height:1.12;letter-spacing:-.03em}
+h2 small{display:block;font:13px var(--mono);color:var(--mint);margin-bottom:16px;letter-spacing:.12em}
+article p+p{margin-top:14px}
+.closing{padding:clamp(44px,6vw,90px) 0;font-size:clamp(30px,3.5vw,56px);line-height:1.18;max-width:33ch;color:white}
+details,footer{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:24px 0}
+dl{margin:0 0 32px;display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:center}
+dt{font-size:14px}
+dd{margin:0;min-width:0}
+code{font:14px/1.6 var(--mono);user-select:all;overflow-wrap:anywhere;color:var(--mint)}
+footer{padding:28px 0 45px}
+footer span{font-style:italic}
+@media(max-width:1020px){nav{flex-direction:column}#times{width:100%;gap:10px}}
+@media(max-width:760px){
+.hero,article{grid-template-columns:1fr;gap:24px}
+h1{font-size:clamp(46px,13.8vw,88px)}
+#times{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:11px}
+time{display:block;margin-top:5px}
+body{font-size:16px}
+dl{grid-template-columns:1fr;gap:4px}
+dd{margin-bottom:12px}
+footer span{font-size:19px}
+}
+@media(forced-colors:active){h1 em{color:CanvasText}}
+</style>
 </head>
 <body>
-  <div class="worldbar" aria-label="World clocks">
-    <div class="worldbar__inner">
-      <span class="worldbar__label">LIVE TIME</span>
-      <span class="worldbar__clocks" id="worldClocks">Loading…</span>
-    </div>
-  </div>
-
-  <main class="wrap">
-    <section class="card" aria-label="Deep Press Analysis Manifesto">
-      <p class="kicker">DEEP PRESS ANALYSIS — MANIFESTO</p>
-      <h1 class="title">Media Intelligence</h1>
-      <p class="sub">
-        Deep Press Analysis is <strong>not news</strong> and not opinion.
-        It is analytical interpretation of media as a system — incentives, institutions, regulation, power, and risk.
-      </p>
-      <div class="antiLine"><span class="antiStar">*</span> Anti-Propaganda</div>
-
-      <div class="grid">
-        <div class="manifest">
-          <p>
-            We read global reporting to understand <strong>what changes beneath the headlines</strong>.
-            Every item answers one question: <strong>What does this mean for the system?</strong>
-          </p>
-          <p>
-            We analyze <strong>second-order effects</strong>, separate <strong>narratives from incentives</strong>,
-            and translate complexity into <strong>clear, structured signals</strong>.
-          </p>
-          <p>
-            This project is explicitly anti-propaganda: we reject ideological framing, emotional manipulation,
-            tribal messaging, and simplified “good vs bad” stories.
-          </p>
-          <p>
-            The world is not short on information — it is short on <strong>accessible understanding</strong>.
-            We exist to make what’s happening <strong>readable</strong>, <strong>comparable</strong>, and <strong>interpretable</strong>.
-          </p>
-
-          <div class="ctaRow">
-            <a class="btn btn-home" href="/" title="Home">
-              <span class="homeMark">HOME</span> <span class="arrow">↳</span>
-            </a>
-          </div>
-
-          <!-- СЕКЦИЯ КОШЕЛЬКОВ -->
-          <div class="crypto-support">
-            <div class="crypto-support__title">Support independent project</div>
-            <div class="crypto-list">
-              <div class="crypto-item">
-                <span>Ethereum</span>
-                <code>0x7b8318ce0788cAdDF398035A65EFDB30a262cae5</code>
-              </div>
-              <div class="crypto-item">
-                <span>Bitcoin</span>
-                <code>bc1ql2hr6vghzs0vrsu76qmxezazj3apeh0c4alzwu</code>
-              </div>
-              <div class="crypto-item">
-                <span>Solana</span>
-                <code>98q5Zgvaus7E4PFuaPSdhTEHTRPxFsYUVYwHPc539sQq</code>
-              </div>
-              <div class="crypto-item">
-                <span>Tron</span>
-                <code>TRaHtYVKx1hGaLQCWFFMzcqL138oba8L1z</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="signatureWrap" aria-label="Signature">
-            <div class="signature">Deep Press Analysis</div>
-          </div>
-
-          <div class="footerline">
-            Principle: we do not tell readers what to think — we help them see what is happening.<br/>
-            Less noise. More clarity. No propaganda.
-          </div>
-        </div>
-
-        <aside class="side" aria-label="Project meta">
-          <div class="meta">
-            <div class="metaItem">
-              <div class="metaKey">STATUS</div>
-              <div class="metaVal"><span class="green">ACTIVE</span></div>
-            </div>
-            <div class="metaItem">
-              <div class="metaKey">MODE</div>
-              <div class="metaVal">SIGNAL EXTRACTION</div>
-            </div>
-            <div class="metaItem">
-              <div class="metaKey">STANCE</div>
-              <div class="metaVal"><span class="green">ANTI-PROPAGANDA</span></div>
-            </div>
-          </div>
-          <p class="sub" style="margin-top:14px; color:rgba(240,244,255,.60)">
-            Site: <strong style="color:rgba(240,244,255,.92)">deeppressanalysis.com</strong><br/>
-            Format: structured outlet briefs with institutional implications.
-          </p>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    (function(){
-      const clocks = [
-        { label: "Kyiv",     tz: "Europe/Kyiv" },
-        { label: "Berlin",   tz: "Europe/Berlin" },
-        { label: "London",   tz: "Europe/London" },
-        { label: "New York", tz: "America/New_York" },
-        { label: "Delhi",    tz: "Asia/Kolkata" },
-        { label: "Dubai",    tz: "Asia/Dubai" },
-      ];
-      const el = document.getElementById("worldClocks");
-      function fmtTime(tz){
-        const parts = new Intl.DateTimeFormat("en-GB", {
-          timeZone: tz,
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false
-        }).formatToParts(new Date());
-        const h = parts.find(p => p.type === "hour")?.value ?? "00";
-        const m = parts.find(p => p.type === "minute")?.value ?? "00";
-        return `${h}:${m}`;
-      }
-      function render(){
-        el.innerHTML = clocks.map((c, i) => {
-          const time = fmtTime(c.tz);
-          const sep = i < clocks.length - 1 ? `<span class="worldbar__dot">·</span>` : "";
-          return `<span><span class="worldbar__city">${c.label}</span> <span class="worldbar__time">${time}</span></span>${sep}`;
-        }).join("");
-      }
-      render();
-      setInterval(render, 1000);
-    })();
-  </script>
+<header><nav aria-label="Main"><a href="https://deeppressanalysis.com/">Deep Press Analysis</a><div id="times" aria-label="World clocks"></div></nav></header>
+<main>
+<section class="hero">
+<div><p class="label">Our manifesto</p>
+<h1>Who decides?<br><em>Who pays?</em></h1></div>
+<div><p class="intro">Deep Press Analysis makes investigative documentaries and publishes written analysis about money, technology, and political power.</p>
+<p>We believe that if a decision shapes your life, you should be able to find out who made it, what choices they had, and how the consequences reached you.</p></div>
+</section>
+<article>
+<h2><small>01</small>Find the person who can say no.</h2>
+<div><p>A ship is ready to sail. The owner wants it at sea. The customer is waiting. <strong>Who could keep it in port without sending a single warship?</strong></p>
+<p>That question takes us inside the firms that certify vessels, the insurers that cover them, and the banks that finance them. We look for the point where someone can refuse a signature and change what happens next.</p></div>
+</article>
+<article>
+<h2><small>02</small>Follow the cost all the way through.</h2>
+<div><p>A technology company announces a new data center. The local utility may need to build a substation. Who pays for it? And if the company walks away, who keeps paying?</p>
+<p>To understand what the AI boom means for a household’s electricity bill, we have to read the terms of the deal. <strong>The answer can change from one town to the next.</strong></p></div>
+</article>
+<article>
+<h2><small>03</small>Keep the original promise on record.</h2>
+<div><p>When a government opens a highway, we want to know what it promised when it signed the loan. What did it expect the road to cost? How much traffic did it count on? Who agreed to cover a shortfall?</p>
+<p>Our archive lets readers return to earlier coverage. We use it alongside historical reporting and public records to compare what people knew at the time with what happened later.</p></div>
+</article>
+<article>
+<h2><small>04</small>Put our own explanation to the test.</h2>
+<div><p>A company can profit from a policy without having written it. <strong>Evidence of a benefit is only the beginning of an investigation.</strong> We look for records of who proposed the policy, who argued against it, and whose language survived in the final text.</p>
+<p>We owe readers and viewers a clear distinction between what the documents establish, what we infer, and what remains unknown. That includes giving a competing explanation a fair hearing, especially when it weakens our own.</p></div>
+</article>
+<article>
+<h2><small>05</small>Show what could change the outcome.</h2>
+<div><p>What happens if oil stays below $50 a barrel? A three-month price drop and a two-year slump pose very different questions for producers, governments, and workers.</p>
+<p>In our scenario analysis, we vary assumptions such as price and duration, trace the effects, and identify the evidence that would make us revise our conclusions. A scenario shows what could happen under those conditions. Whether those conditions will hold is a separate question.</p></div>
+</article>
+<p class="closing">We want you to leave a film or an article knowing <em>where the decision was made</em> and where to look for the evidence yourself.</p>
+<details>
+<summary>Support Deep Press Analysis</summary>
+<dl>
+<dt>Ethereum</dt><dd><code>0x7b8318ce0788cAdDF398035A65EFDB30a262cae5</code></dd>
+<dt>Bitcoin</dt><dd><code>bc1ql2hr6vghzs0vrsu76qmxezazj3apeh0c4alzwu</code></dd>
+<dt>Solana</dt><dd><code>98q5Zgvaus7E4PFuaPSdhTEHTRPxFsYUVYwHPc539sQq</code></dd>
+<dt>Tron</dt><dd><code>TRaHtYVKx1hGaLQCWFFMzcqL138oba8L1z</code></dd>
+</dl></details>
+<footer><span>Deep Press Analysis</span><a href="https://deeppressanalysis.com/">Home ↗</a></footer>
+</main>
+<script>
+const clocks = [['Kyiv','Europe/Kyiv'],['Berlin','Europe/Berlin'],['London','Europe/London'],['New York','America/New_York'],['Delhi','Asia/Kolkata'],['Dubai','Asia/Dubai']];
+const updates = clocks.map(([city,timeZone])=>{
+  const label=document.createElement('span'), time=document.createElement('time');
+  const format=new Intl.DateTimeFormat('en-GB',{timeZone,hour:'2-digit',minute:'2-digit'});
+  label.append(city+' ',time);
+  document.getElementById('times').append(label);
+  return now=>{time.textContent=format.format(now)};
+});
+function tick(){
+  const now=new Date();
+  updates.forEach(update=>update(now));
+  setTimeout(tick,60000-now.getTime()%60000);
+}
+tick();
+</script>
 </body>
 </html>
